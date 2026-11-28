@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jackwin202266-arch.github.io/global-trade-finance-toolbox/sitemap.xml

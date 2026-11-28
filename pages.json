@@ -1,0 +1,9 @@
+{
+  "base_url": "https://jackwin202266-arch.github.io/global-trade-finance-toolbox",
+  "live": false,
+  "channel_url": "https://t.me/huanqiuchuhaizhitongche",
+  "kit_url": "https://t.me/Huanqiuchuhai_bot?start=kit",
+  "indexnow_key": "0fe79396-07b1-42a2-aba9-f12f98a9d1db",
+  "topics_file": "../docs/qa_topics.md",
+  "pages_dir": "../docs/qa_pages"
+}
