@@ -166,13 +166,30 @@ def md_to_html(md: str) -> str:
     return "\n".join(out)
 
 
-def page_shell(title: str, canonical: str, body: str, cfg: dict, crumb: str = "") -> str:
+def page_shell(title: str, canonical: str, body: str, cfg: dict, crumb: str = "", *, page_url: str = "", invite: str = "", og_slug: str = "", og_desc: str = "") -> str:
     base = base_url(cfg)
     home = base + "/"
     qa_home = base + "/qa/"
-    chan = cfg["channel_url"]
+    chan = invite or cfg["channel_url"]
     kit = cfg["kit_url"]
-    crumb_html = crumb or f'<a href="{html.escape(home)}">首页</a> · <a href="{html.escape(qa_home)}">出海基建问答</a>'
+    share = page_url or home
+    desc = og_desc or f"{title} —— 环球出海直通车整理的免费问答，只引用官方页面。"
+    og_img = f"{base}/og/{og_slug}.png" if og_slug else f"{base}/og/home.png"
+    crumb_html = crumb or f'<a href="{html.escape(home)}">首页</a> · <a href="{html.escape(base)}/tools/fx.html">汇率</a> · <a href="{html.escape(base)}/tools/freight.html">运费</a> · <a href="{html.escape(base)}/tools/btc.html">BTC</a> · <a href="{html.escape(qa_home)}">出海基建问答</a>'
+    og = f"""  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="环球出海直通车">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:image" content="{html.escape(og_img, quote=True)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="{html.escape(share, quote=True)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(desc)}">
+  <meta name="twitter:image" content="{html.escape(og_img, quote=True)}">
+"""
+    cta_text = "每天出海要闻和汇率/运费更新：加入 Telegram 频道"
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -180,8 +197,8 @@ def page_shell(title: str, canonical: str, body: str, cfg: dict, crumb: str = ""
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
-  <meta name="description" content="{html.escape(title)} —— 环球出海直通车整理的免费问答，只引用官方页面。">
-  <style>{CSS}</style>
+  <meta name="description" content="{html.escape(desc)}">
+{og}  <style>{CSS}</style>
 </head>
 <body>
   <header>
@@ -191,10 +208,10 @@ def page_shell(title: str, canonical: str, body: str, cfg: dict, crumb: str = ""
   <main>
     {body}
     <section class="cta">
-      <p><strong>订阅免费频道「{CHANNEL_NAME}」</strong>，每天看汇率、关税、海运与出海基建实测。不喊单，不构成投资建议。</p>
+      <p>{cta_text}</p>
       <div class="btns">
-        <a class="btn" href="{html.escape(chan)}">📡 订阅频道</a>
-        <a class="btn alt" href="{html.escape(kit)}">🎁 订阅领资料包</a>
+        <a class="btn" href="{html.escape(chan, quote=True)}">加入 Telegram 频道</a>
+        <a class="btn alt" href="{html.escape(kit, quote=True)}">订阅领资料包</a>
       </div>
     </section>
   </main>
@@ -222,8 +239,9 @@ def published_topics(cfg: dict):
     return out
 
 
-def cta_ok(html_text: str, cfg: dict) -> bool:
-    return cfg["channel_url"] in html_text and cfg["kit_url"] in html_text
+def cta_ok(html_text: str, cfg: dict, invite: str = "") -> bool:
+    chan_ok = (invite and invite in html_text) or cfg["channel_url"] in html_text
+    return chan_ok and cfg["kit_url"] in html_text
 
 
 def build(cfg: dict | None = None) -> dict:
@@ -261,8 +279,13 @@ def build(cfg: dict | None = None) -> dict:
             f'<a href="{html.escape(canonical, quote=True)}">原文</a>为准。核对日期 {html.escape(check_date)}。</p>'
         )
         body = f"<article><h1>{html.escape(title)}</h1>\n{meta}\n{article}\n{note}</article>"
-        page = page_shell(title, canonical, body, cfg)
-        if not cta_ok(page, cfg):
+        tool_links = cfg.get("tool_links") or {}
+        slug_key = {"wise-account": "ch_tool_wise", "esim-vs-number": "ch_tool_esim"}.get(topic.slug)
+        invite = tool_links.get(slug_key or "") or ""
+        og_slug = {"wise-account": "wise", "esim-vs-number": "esim"}.get(topic.slug, "")
+        page_url = f"{base_url(cfg)}/qa/{topic.slug}.html"
+        page = page_shell(title, canonical, body, cfg, page_url=page_url, invite=invite, og_slug=og_slug)
+        if not cta_ok(page, cfg, invite=invite):
             raise ValueError(f"{topic.slug} 缺少频道或资料包 CTA")
         if f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">' not in page and canonical not in page:
             raise ValueError(f"{topic.slug} 缺少 canonical")
