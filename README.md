@@ -1,6 +1,10 @@
 # 🌏 出海与全球财经免费工具箱（Global Trade & Finance Free Toolbox）
 
+[![Telegram 频道](https://img.shields.io/badge/Telegram-%E7%8E%AF%E7%90%83%E5%87%BA%E6%B5%B7%E7%9B%B4%E9%80%9A%E8%BD%A6-26A5E4?logo=telegram&logoColor=white)](https://t.me/huanqiuchuhaizhitongche)
+[![网页版](https://img.shields.io/badge/GitHub_Pages-%E7%BD%91%E9%A1%B5%E7%89%88%E5%B7%A5%E5%85%B7%E7%AE%B1-2E8B57)](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/)
+
 > 📡 **每日自动更新全球财经与外贸快报：Telegram 频道 [@huanqiuchuhaizhitongche](https://t.me/huanqiuchuhaizhitongche)**
+> 🌐 **网页版工具：** [汇率查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/fx.html) · [运费查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/freight.html) · [BTC 行情](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/btc.html)（[工具箱首页](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/)）
 > 🤖 **免费查询机器人 [@Huanqiuchuhai_bot](https://t.me/Huanqiuchuhai_bot)**：`/fx` 汇率（含 PKR/MYR/INR/AED/VND/IDR/THB）· `/freight` SCFI/CCFI/BDI 运价 · `/btc` 加密行情
 > 📄 **一页速查表（Telegraph 秒开）**：[2026 外贸出海高频速查表：30 个免费官网 + 欧美关税与新兴市场结汇避坑](https://telegra.ph/2026-外贸出海高频速查表海关运价查税-30-个免费官网--欧美关税与新兴市场结汇避坑指南-11-27)
 
@@ -23,7 +27,7 @@
 - [5. 美股 / 港股 / A 股 / 加密公开数据源](#5-美股--港股--a-股--加密公开数据源)
 - [6. 合同 / 发票 / 箱单模板与计算工具](#6-合同--发票--箱单模板与计算工具)
 - 专题指南：[美欧关税与贸易救济查询](docs/tariffs.md) · [人民币及新兴市场结汇避坑](docs/fx-settlement.md) · [SCFI/CCFI/BDI/FBX 运价与港口查询](docs/shipping.md)
-- [GitHub Pages 问答镜像（未上线）](#-github-pages-问答镜像未上线)
+- [GitHub Pages 网页版](#-github-pages-网页版)
 
 ---
 
@@ -191,9 +195,13 @@ python3 scripts/check_links.py          # 复查全部链接
 
 ---
 
-## 🌐 GitHub Pages 问答镜像（未上线）
+## 🌐 GitHub Pages 网页版
 
-`qa/` 目录是已在 Telegraph 发布的出海基建问答页的静态镜像，方便搜索引擎收录。每页的 `canonical` 指向百分号编码后的 Telegraph 原文；页脚带频道订阅和资料包入口。站点配置在 [`pages.json`](pages.json)。**现在只在本地准备好，还没有推送，也还没有打开 GitHub Pages。**
+站点已上线：https://jackwin202266-arch.github.io/global-trade-finance-toolbox/
+
+- 免费工具页：[汇率查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/fx.html)、[运费查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/freight.html)、[BTC 行情](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/btc.html)
+- `qa/` 是已在 Telegraph 发布的出海基建问答页的静态镜像。问答页的 `canonical` 仍指向百分号编码后的 Telegraph 原文；分享卡片（`og:image` / `twitter:card`）用本站统一模板图。
+- 每个工具页和问答页底部有独立的 Telegram 频道邀请链接，用于区分哪一页带来订阅。站点配置在 [`pages.json`](pages.json)。生成命令：`python3 scripts/build_tool_pages.py`（OG 图 + 工具页）、`python3 scripts/build_qa_pages.py`（问答镜像）。
 
 生成或更新页面（在本仓库根目录）：
 
@@ -202,11 +210,10 @@ python3 scripts/build_qa_pages.py          # 只收录 qa_topics.md 里状态为
 python3 scripts/indexnow_ping.py           # 默认 dry-run，只预览，不向 IndexNow 发请求
 ```
 
-### 上线步骤（等 Jack 回复「打开 GitHub」之后再做）
+### 更新与收录（Pages 已打开）
 
-1. 用 Jack 的 GitHub 账号登录，把本仓库推送到公开仓库（建议仓库名 `toolbox`；若实际名称或用户名不同，先改 `pages.json` 里的 `base_url`，再重新运行 `python3 scripts/build_qa_pages.py` 后提交）。
-2. 打开仓库 **Settings → Pages**：Source 选 *Deploy from a branch*，Branch 选 `main`，文件夹选 `/ (root)`，保存。
-3. 等几分钟，确认 `base_url`（默认 `https://jackwin202266-arch.github.io/global-trade-finance-toolbox/`）和 `/qa/` 下的文章能打开，`/{indexnow_key}.txt` 也能访问并回显同一个 key。
+1. 仓库已公开：https://github.com/jackwin202266-arch/global-trade-finance-toolbox ；GitHub Pages 已从 `main` 根目录部署。
+2. 改动后提交并推送到 `main`，等几分钟，确认 `base_url`（默认 `https://jackwin202266-arch.github.io/global-trade-finance-toolbox/`）和 `/qa/` 下的文章能打开，`/{indexnow_key}.txt` 也能访问并回显同一个 key。
 4. 把 `pages.json` 的 `"live"` 改为 `true`，提交并推送。
 5. 在 [Google Search Console](https://search.google.com/search-console) 和 [Bing Webmaster Tools](https://www.bing.com/webmasters) 添加该网站，提交 sitemap：`{base_url}/sitemap.xml`。
 6. 网站已经能公开访问后，再运行 `python3 scripts/indexnow_ping.py --live`，把问答页 URL 推给 Bing / Yandex。上线前不要加 `--live`。

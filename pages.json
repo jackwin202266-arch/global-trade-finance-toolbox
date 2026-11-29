@@ -5,5 +5,13 @@
   "kit_url": "https://t.me/Huanqiuchuhai_bot?start=kit",
   "indexnow_key": "0fe79396-07b1-42a2-aba9-f12f98a9d1db",
   "topics_file": "../docs/qa_topics.md",
-  "pages_dir": "../docs/qa_pages"
+  "pages_dir": "../docs/qa_pages",
+  "tool_links": {
+    "ch_tool_home": "https://t.me/+0aV4PZwllDw3M2Y0",
+    "ch_tool_fx": "https://t.me/+iUIRpeoJKzg5MjFk",
+    "ch_tool_freight": "https://t.me/+RSH3pS6_VFphOTJk",
+    "ch_tool_btc": "https://t.me/+3DWrNvL4DIgxMGZk",
+    "ch_tool_wise": "https://t.me/+hXYnleYpyvc0NGI0",
+    "ch_tool_esim": "https://t.me/+yelukVa1bHBlYzc0"
+  }
 }
