@@ -1,5 +1,18 @@
 # 🌏 出海与全球财经免费工具箱（Global Trade & Finance Free Toolbox）
 
+## 👉 [订阅 Telegram 频道「环球出海直通车」](https://t.me/huanqiuchuhaizhitongche)（免费，每天约 15 条）
+
+**为什么订阅**：这个工具箱只放「官网入口」，不放会变的数字；而频道每天把**会变的数字**替你盯好——
+
+- 📊 **4 张固定数据卡**：美股收盘 / 人民币中间价与离岸 / 全球汇率（含 PKR、MYR、INR、AED）/ BTC·ETH，每张写明数据来源和日期
+- 🧾 **关税与外贸政策**：美国 301/122 条款、800 美元免税暂停等，只引官方原文（CBP、联邦公报、USTR），不转二手传言
+- 🚢 **海运运价**：SCFI / CCFI / BDI / Drewry WCI 周度变化
+- 🆓 **订阅即得**：机器人 [@Huanqiuchuhai_bot](https://t.me/Huanqiuchuhai_bot?start=kit) 发 `/start kit` 领「出海基建自查清单」
+- 不喊单、不卖课、不带返佣链接，**没有数据日期的内容不发**
+
+> 👉 [**t.me/huanqiuchuhaizhitongche**](https://t.me/huanqiuchuhaizhitongche)　·　手机上没装 Telegram？先看 [网页预览](https://t.me/s/huanqiuchuhaizhitongche)（无需登录）
+
+
 [![Telegram 频道](https://img.shields.io/badge/Telegram-%E7%8E%AF%E7%90%83%E5%87%BA%E6%B5%B7%E7%9B%B4%E9%80%9A%E8%BD%A6-26A5E4?logo=telegram&logoColor=white)](https://t.me/huanqiuchuhaizhitongche)
 [![网页版](https://img.shields.io/badge/GitHub_Pages-%E7%BD%91%E9%A1%B5%E7%89%88%E5%B7%A5%E5%85%B7%E7%AE%B1-2E8B57)](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/)
 
