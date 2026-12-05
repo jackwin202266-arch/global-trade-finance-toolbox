@@ -17,6 +17,7 @@
 [![网页版](https://img.shields.io/badge/GitHub_Pages-%E7%BD%91%E9%A1%B5%E7%89%88%E5%B7%A5%E5%85%B7%E7%AE%B1-2E8B57)](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/)
 
 > 📡 **每日自动更新全球财经与外贸快报：Telegram 频道 [@huanqiuchuhaizhitongche](https://t.me/huanqiuchuhaizhitongche)**
+> 📂 **一键添加「出海外贸财经」频道合集（9 个财经/外贸频道）：** [https://t.me/addlist/kY7hPN22XHY5OGFh](https://t.me/addlist/kY7hPN22XHY5OGFh)
 > 🌐 **网页版工具：** [汇率查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/fx.html) · [运费查询](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/freight.html) · [BTC 行情](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/tools/btc.html)（[工具箱首页](https://jackwin202266-arch.github.io/global-trade-finance-toolbox/)）
 > 🤖 **免费查询机器人 [@Huanqiuchuhai_bot](https://t.me/Huanqiuchuhai_bot)**：`/fx` 汇率（含 PKR/MYR/INR/AED/VND/IDR/THB）· `/freight` SCFI/CCFI/BDI 运价 · `/btc` 加密行情
 > 📄 **一页速查表（Telegraph 秒开）**：[2026 外贸出海高频速查表：30 个免费官网 + 欧美关税与新兴市场结汇避坑](https://telegra.ph/2026-外贸出海高频速查表海关运价查税-30-个免费官网--欧美关税与新兴市场结汇避坑指南-11-27)
